@@ -1,38 +1,38 @@
 <?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
 
 namespace Meetanshi\CookieNotice\Model\System\Config\Source;
 
-use Magento\Framework\Option\ArrayInterface;
+use Magento\Framework\Data\OptionSourceInterface;
 
 /**
- * Source model for link target options.
+ * Source model for the privacy policy link target.
  */
-class Target implements ArrayInterface
+class Target implements OptionSourceInterface
 {
     /**
-     * Open link in same window
-     *
-     * @var string
+     * Open the link in the same window.
      */
     public const SAME_WINDOW = '_self';
 
     /**
-     * Open link in new window
-     *
-     * @var string
+     * Open the link in a new window.
      */
     public const NEW_WINDOW = '_blank';
 
     /**
-     * Return array of link target options.
+     * Return the available options.
      *
-     * @return array
+     * @return array<int, array{value: string|int, label: \Magento\Framework\Phrase}>
      */
-    public function toOptionArray()
+    public function toOptionArray(): array
     {
         return [
             ['value' => self::SAME_WINDOW, 'label' => __('Same Window')],
-            ['value' => self::NEW_WINDOW, 'label' => __('New Window')],
+            ['value' => self::NEW_WINDOW, 'label' => __('New Window')]
         ];
     }
 }

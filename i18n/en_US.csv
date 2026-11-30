@@ -1,0 +1,146 @@
+"Text on the background","Text on the background"
+"Title on the background","Title on the background"
+"Privacy policy link on the background","Privacy policy link on the background"
+"Accept button text","Accept button text"
+"Decline button text","Decline button text"
+"Accept button on the background","Accept button on the background"
+"All text is easy to read (WCAG AA contrast).","All text is easy to read (WCAG AA contrast)."
+"Low contrast: %1 is %2:1, it should be at least 4.5:1.","Low contrast: %1 is %2:1, it should be at least 4.5:1."
+"Cookies and Privacy","Cookies and Privacy"
+"We use cookies to give you the best experience on our website.","We use cookies to give you the best experience on our website."
+Accept,Accept
+Decline,Decline
+"Privacy Policy","Privacy Policy"
+"Cookie Settings","Cookie Settings"
+"Got it","Got it"
+label,label
+"""%1"" has a value that is not allowed.","""%1"" has a value that is not allowed."
+"""%1"" must be a hex color such as #ffcc00.","""%1"" must be a hex color such as #ffcc00."
+"""%1"": ""%2"" is not a valid path. Each line must start with / and may use * as a wildcard, for example /checkout/*","""%1"": ""%2"" is not a valid path. Each line must start with / and may use * as a wildcard, for example /checkout/*"
+"""%1"" can have at most %2 lines.","""%1"" can have at most %2 lines."
+"""%1"" must be a whole number between %2 and %3.","""%1"" must be a whole number between %2 and %3."
+"""%1"" must not be longer than %2 characters.","""%1"" must not be longer than %2 characters."
+Light,Light
+Dark,Dark
+Minimal,Minimal
+Brand,Brand
+None,None
+"Fade in","Fade in"
+"Slide in","Slide in"
+Top,Top
+Bottom,Bottom
+"Never show again","Never show again"
+"Hide for the rest of the day","Hide for the rest of the day"
+"Hide for the rest of the session","Hide for the rest of the session"
+"Top left","Top left"
+"Top right","Top right"
+"Bottom left","Bottom left"
+"Bottom right","Bottom right"
+Center,Center
+Filled,Filled
+Outline,Outline
+"Text link","Text link"
+"Theme font (default)","Theme font (default)"
+"System font stack","System font stack"
+Small,Small
+Medium,Medium
+Large,Large
+"Narrow (360px)","Narrow (360px)"
+"Standard (480px)","Standard (480px)"
+"Wide (640px)","Wide (640px)"
+"Default message","Default message"
+"Custom message","Custom message"
+Square,Square
+Rounded,Rounded
+Pill,Pill
+"Floating button","Floating button"
+"Only my own links (class mcn-open)","Only my own links (class mcn-open)"
+Soft,Soft
+Strong,Strong
+"Same Window","Same Window"
+"New Window","New Window"
+Left,Left
+Right,Right
+Bar,Bar
+"Floating card","Floating card"
+"Centered modal","Centered modal"
+"Accept, Decline and Privacy Policy link","Accept, Decline and Privacy Policy link"
+"Accept and Decline","Accept and Decline"
+"Accept only","Accept only"
+"The preview updates while you change the settings. Click ""Save Config"" to apply them to the store. With ""Theme font"" the preview uses the admin font.","The preview updates while you change the settings. Click ""Save Config"" to apply them to the store. With ""Theme font"" the preview uses the admin font."
+"Live Preview","Live Preview"
+"Preview size","Preview size"
+Desktop,Desktop
+Mobile,Mobile
+"Design presets","Design presets"
+"Start from a preset:","Start from a preset:"
+"Please enter a valid hex color, for example #ffcc00.","Please enter a valid hex color, for example #ffcc00."
+"Please enter a whole number from %1 to %2.","Please enter a whole number from %1 to %2."
+"Cookie Notice","Cookie Notice"
+General,General
+"This extension shows a cookie notice. Need cookie categories, script blocking and Google Consent Mode? See <a href=""https://meetanshi.com/magento-2-google-consent-mode.html"" target=""_blank"" rel=""noopener noreferrer"">Meetanshi Google Consent Mode V2</a>.","This extension shows a cookie notice. Need cookie categories, script blocking and Google Consent Mode? See <a href=""https://meetanshi.com/magento-2-google-consent-mode.html"" target=""_blank"" rel=""noopener noreferrer"">Meetanshi Google Consent Mode V2</a>."
+"Enable Cookie Notice","Enable Cookie Notice"
+Layout,Layout
+"Bar: a strip across the top or bottom of the page. Floating card: a small box in a corner. Centered modal: a dialog in the middle of the page that the visitor must answer.","Bar: a strip across the top or bottom of the page. Floating card: a small box in a corner. Centered modal: a dialog in the middle of the page that the visitor must answer."
+"Bar Position","Bar Position"
+"Card Position","Card Position"
+"When User Closes the Notice","When User Closes the Notice"
+"How long the notice stays hidden after the visitor clicks Decline or presses Esc.","How long the notice stays hidden after the visitor clicks Decline or presses Esc."
+"Autohide Cookie Notice After (in seconds)","Autohide Cookie Notice After (in seconds)"
+"Set 0 for no auto hide. The notice closes without saving an answer, so it shows again on the next page unless an answer is saved (for example by ""Accept Cookies Automatically"" below).","Set 0 for no auto hide. The notice closes without saving an answer, so it shows again on the next page unless an answer is saved (for example by ""Accept Cookies Automatically"" below)."
+"Accept Cookie OnScroll","Accept Cookie OnScroll"
+"Scrolling is not valid consent in many regions (for example under the GDPR in the EU and UK). Use this only if your legal advice allows it.","Scrolling is not valid consent in many regions (for example under the GDPR in the EU and UK). Use this only if your legal advice allows it."
+"Accept Cookies Automatically After X Seconds","Accept Cookies Automatically After X Seconds"
+"Set 0 for no auto accept. The answer is saved after this time even if the notice was hidden before by Autohide. Waiting is not valid consent in many regions (for example under the GDPR in the EU and UK). Use this only if your legal advice allows it.","Set 0 for no auto accept. The answer is saved after this time even if the notice was hidden before by Autohide. Waiting is not valid consent in many regions (for example under the GDPR in the EU and UK). Use this only if your legal advice allows it."
+"Expire Cookie Agreement After (Days)","Expire Cookie Agreement After (Days)"
+"How long an accepted notice stays hidden.","How long an accepted notice stays hidden."
+"Hide on Checkout Pages","Hide on Checkout Pages"
+"The notice does not open by itself on the checkout and order success pages. The cart page is not affected.","The notice does not open by itself on the checkout and order success pages. The cart page is not affected."
+"Hide on the Privacy Policy Page","Hide on the Privacy Policy Page"
+"So the notice does not cover the page that visitors open to read about cookies.","So the notice does not cover the page that visitors open to read about cookies."
+"Hide on These Pages","Hide on These Pages"
+"One URL path per line, starting with /. Use * as a wildcard, for example /customer/account/* or /contact. At most 50 lines.","One URL path per line, starting with /. Use * as a wildcard, for example /customer/account/* or /contact. At most 50 lines."
+Content,Content
+"Notice Type","Notice Type"
+"Default message uses translated texts for every store language. Custom message uses the texts below.","Default message uses translated texts for every store language. Custom message uses the texts below."
+Title,Title
+Message,Message
+"You can use &lt;strong&gt;, &lt;em&gt;, &lt;br&gt; and &lt;a href=""...""&gt;. Other HTML is removed. Write {privacy_policy_link} where the privacy policy link should appear; without it the link is added at the end.","You can use &lt;strong&gt;, &lt;em&gt;, &lt;br&gt; and &lt;a href=""...""&gt;. Other HTML is removed. Write {privacy_policy_link} where the privacy policy link should appear; without it the link is added at the end."
+"Privacy Policy Page","Privacy Policy Page"
+"CMS page with information about cookies and how to manage them. It is linked at the end of the message.","CMS page with information about cookies and how to manage them. It is linked at the end of the message."
+"Open Privacy Policy In","Open Privacy Policy In"
+Buttons,Buttons
+"Buttons to Show","Buttons to Show"
+"With ""Accept only"" the button text becomes ""Got it"" (when the default message is used) and Esc no longer closes the modal.","With ""Accept only"" the button text becomes ""Got it"" (when the default message is used) and Esc no longer closes the modal."
+"Accept Button Text","Accept Button Text"
+"Decline Button Text","Decline Button Text"
+"Privacy Policy Link Text","Privacy Policy Link Text"
+"Button Style","Button Style"
+"Accept Button Color","Accept Button Color"
+"Accept Button Text Color","Accept Button Text Color"
+"Decline Button Color","Decline Button Color"
+"Decline Button Text Color","Decline Button Text Color"
+"Privacy Policy Link Color","Privacy Policy Link Color"
+"Cookie Settings Button","Cookie Settings Button"
+"Lets visitors open the notice again to change their choice. Any link or button in your own content with the class <strong>mcn-open</strong> opens it too, for example &lt;a href=""#"" class=""mcn-open""&gt;Cookie Settings&lt;/a&gt; in a footer CMS block.","Lets visitors open the notice again to change their choice. Any link or button in your own content with the class <strong>mcn-open</strong> opens it too, for example &lt;a href=""#"" class=""mcn-open""&gt;Cookie Settings&lt;/a&gt; in a footer CMS block."
+"Cookie Settings Button Position","Cookie Settings Button Position"
+"Cookie Settings Button Text","Cookie Settings Button Text"
+Design,Design
+Preview,Preview
+"Font Family","Font Family"
+"Fonts are never downloaded from other websites.","Fonts are never downloaded from other websites."
+"Text Align","Text Align"
+"Title Text Size","Title Text Size"
+"Message Text Size","Message Text Size"
+Corners,Corners
+Shadow,Shadow
+Animation,Animation
+"Visitors who turned off animations in their device settings never see one.","Visitors who turned off animations in their device settings never see one."
+"Card and Modal Width","Card and Modal Width"
+"Background Color","Background Color"
+"Text Color","Text Color"
+"Title Color","Title Color"
+"Show Border","Show Border"
+"Border Color","Border Color"
+"Accept","Accept"
+"Decline","Decline"

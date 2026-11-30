@@ -1,62 +1,37 @@
 <?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
 
 namespace Meetanshi\CookieNotice\Block;
 
-use Magento\Backend\Block\Template\Context;
 use Magento\Config\Block\System\Config\Form\Field;
 use Magento\Framework\Data\Form\Element\AbstractElement;
-use Magento\Framework\Registry;
 
 /**
- * Color picker field block for admin configuration.
+ * Color field for the admin configuration: a hex value with a color picker next to it.
  *
- * @SuppressWarnings(PHPMD.CamelCasePropertyName)
- * @SuppressWarnings(PHPMD.CamelCaseMethodName)
+ * The picker is added by the Meetanshi_CookieNotice/js/color-field component, which Magento
+ * starts from the data-mage-init attribute, so no inline script is needed.
  */
 class Color extends Field
 {
-    /**
-     * @var Registry
-     */
-    protected $_coreRegistry;
+    private const COMPONENT = '{"Meetanshi_CookieNotice/js/color-field":{}}';
 
     /**
-     * Color constructor.
-     *
-     * @param Context $context
-     * @param Registry $coreRegistry
-     * @param array $data
-     */
-    public function __construct(
-        Context $context,
-        Registry $coreRegistry,
-        array $data = []
-    ) {
-        $this->_coreRegistry = $coreRegistry;
-        parent::__construct($context, $data);
-    }
-
-    /**
-     * Render color picker element HTML.
+     * Render the hex field inside a wrapper that starts the color picker component.
      *
      * @param AbstractElement $element
-     *
      * @return string
      */
     protected function _getElementHtml(AbstractElement $element)
     {
-        $html = $element->getElementHtml();
-        $cpPath = $this->getViewFileUrl('Meetanshi_CookieNotice::js');
-        if (!$this->_coreRegistry->registry('colorpicker_loaded')) {
-            $html .= '<script type="text/javascript" src="' . $cpPath . '/' . 'jscolor.js"></script>';
-            $this->_coreRegistry->registry('colorpicker_loaded', 1);
-        }
+        $element->setData('maxlength', 9);
 
-        $html .= '<script type="text/javascript">
-                var el = document.getElementById("' . $element->getHtmlId() . '");
-                el.className = el.className + " jscolor{hash:true}";
-            </script>';
-
-        return $html;
+        return '<span class="mcn-color-field" data-mage-init="'
+            . $this->escapeHtmlAttr(self::COMPONENT) . '">'
+            . $element->getElementHtml()
+            . '</span>';
     }
 }

@@ -1,0 +1,378 @@
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ *
+ * Cookie notice styles, shared by the storefront and the admin preview.
+ *
+ * Colors, sizes and shapes come from CSS variables that notice.js (storefront) or preview.js (admin)
+ * set on .mcn-root. The values after the comma are fallbacks (the "Dark" preset).
+ *
+ * .mcn-root covers the viewport (or the admin preview stage) and is a size container, so the
+ * mobile layout follows the width of the root, not of the browser window.
+ */
+
+.mcn-root {
+    container: mcn / inline-size;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    font-family: var(--mcn-font, inherit);
+}
+
+.mcn-root *,
+.mcn-root *::before,
+.mcn-root *::after {
+    box-sizing: border-box;
+}
+
+/* Notice ------------------------------------------------------------------------------------ */
+
+.mcn {
+    display: none;
+    position: absolute;
+    max-height: calc(100% - 32px);
+    overflow-y: auto;
+    pointer-events: auto;
+    background: var(--mcn-bg, #111827);
+    box-shadow: var(--mcn-shadow, 0 12px 40px rgba(0, 0, 0, 0.35));
+    color: var(--mcn-text, #d1d5db);
+    font-size: var(--mcn-message-size, 14px);
+    line-height: 1.5;
+    text-align: var(--mcn-align, left);
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.mcn.mcn--shown {
+    display: block;
+}
+
+.mcn.mcn--shown.mcn--open {
+    opacity: 1;
+    transform: none;
+}
+
+.mcn--anim-slide.mcn--bottom,
+.mcn--anim-slide.mcn--bottom-left,
+.mcn--anim-slide.mcn--bottom-right,
+.mcn--anim-slide.mcn--center {
+    transform: translateY(24px);
+}
+
+.mcn--anim-slide.mcn--top,
+.mcn--anim-slide.mcn--top-left,
+.mcn--anim-slide.mcn--top-right {
+    transform: translateY(-24px);
+}
+
+.mcn--anim-none,
+.mcn--anim-none.mcn--open {
+    transform: none;
+    transition: none;
+}
+
+.mcn--border {
+    border: 1px solid var(--mcn-border-color, #374151);
+}
+
+.mcn__inner {
+    padding: 20px;
+}
+
+.mcn__title {
+    margin: 0 0 4px;
+    color: var(--mcn-title-color, #fff);
+    font-size: var(--mcn-title-size, 16px);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.mcn__message {
+    margin: 0;
+}
+
+.mcn__link {
+    color: var(--mcn-link, #93c5fd);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.mcn__link:hover,
+.mcn__link:visited {
+    color: var(--mcn-link, #93c5fd);
+}
+
+.mcn__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* Buttons ----------------------------------------------------------------------------------- */
+
+.mcn-root .mcn__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 18px;
+    border: 2px solid transparent;
+    border-radius: var(--mcn-btn-radius, 8px);
+    box-shadow: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    letter-spacing: normal;
+    line-height: 1.2;
+    text-shadow: none;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+.mcn-root .mcn__btn[hidden] {
+    display: none;
+}
+
+.mcn-root .mcn__btn:focus-visible,
+.mcn-root .mcn__link:focus-visible,
+.mcn-root .mcn-badge:focus-visible {
+    outline: 3px solid var(--mcn-link, #93c5fd);
+    outline-offset: 2px;
+}
+
+.mcn--btn-filled .mcn__btn--accept,
+.mcn--btn-filled .mcn__btn--accept:hover,
+.mcn--btn-filled .mcn__btn--accept:focus {
+    border-color: var(--mcn-accept-bg, #fff);
+    background: var(--mcn-accept-bg, #fff);
+    color: var(--mcn-accept-color, #111827);
+}
+
+.mcn--btn-filled .mcn__btn--decline,
+.mcn--btn-filled .mcn__btn--decline:hover,
+.mcn--btn-filled .mcn__btn--decline:focus {
+    border-color: var(--mcn-decline-bg, #374151);
+    background: var(--mcn-decline-bg, #374151);
+    color: var(--mcn-decline-color, #fff);
+}
+
+.mcn--btn-filled .mcn__btn:hover {
+    filter: brightness(0.92);
+}
+
+.mcn--btn-outline .mcn__btn,
+.mcn--btn-outline .mcn__btn:hover,
+.mcn--btn-outline .mcn__btn:focus {
+    background: transparent;
+}
+
+.mcn--btn-outline .mcn__btn--accept,
+.mcn--btn-outline .mcn__btn--accept:hover,
+.mcn--btn-outline .mcn__btn--accept:focus {
+    border-color: var(--mcn-accept-bg, #fff);
+    color: var(--mcn-accept-bg, #fff);
+}
+
+.mcn--btn-outline .mcn__btn--decline,
+.mcn--btn-outline .mcn__btn--decline:hover,
+.mcn--btn-outline .mcn__btn--decline:focus {
+    border-color: var(--mcn-text, #d1d5db);
+    color: var(--mcn-text, #d1d5db);
+}
+
+.mcn--btn-text .mcn__btn,
+.mcn--btn-text .mcn__btn:hover,
+.mcn--btn-text .mcn__btn:focus {
+    padding-right: 8px;
+    padding-left: 8px;
+    border-color: transparent;
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.mcn--btn-text .mcn__btn--accept,
+.mcn--btn-text .mcn__btn--accept:hover,
+.mcn--btn-text .mcn__btn--accept:focus {
+    color: var(--mcn-accept-bg, #fff);
+}
+
+.mcn--btn-text .mcn__btn--decline,
+.mcn--btn-text .mcn__btn--decline:hover,
+.mcn--btn-text .mcn__btn--decline:focus {
+    color: var(--mcn-text, #d1d5db);
+}
+
+/* Layout: bar ------------------------------------------------------------------------------- */
+
+.mcn--bar {
+    right: 0;
+    left: 0;
+}
+
+.mcn--bar.mcn--top {
+    top: 0;
+}
+
+.mcn--bar.mcn--bottom {
+    bottom: 0;
+}
+
+.mcn--bar.mcn--border {
+    border-right: 0;
+    border-left: 0;
+}
+
+.mcn--bar .mcn__inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+}
+
+.mcn--bar .mcn__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.mcn--bar .mcn__actions {
+    flex: 0 0 auto;
+    margin-top: 0;
+}
+
+/* Layout: floating card and modal ----------------------------------------------------------- */
+
+.mcn--card,
+.mcn--modal {
+    width: min(var(--mcn-max-width, 480px), calc(100% - 32px));
+    border-radius: var(--mcn-radius, 12px);
+}
+
+.mcn--card.mcn--top-left {
+    top: 16px;
+    left: 16px;
+}
+
+.mcn--card.mcn--top-right {
+    top: 16px;
+    right: 16px;
+}
+
+.mcn--card.mcn--bottom-left {
+    bottom: 16px;
+    left: 16px;
+}
+
+.mcn--card.mcn--bottom-right {
+    right: 16px;
+    bottom: 16px;
+}
+
+.mcn--card.mcn--center,
+.mcn--modal {
+    inset: 0;
+    height: fit-content;
+    margin: auto;
+}
+
+.mcn-backdrop {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.55);
+    pointer-events: auto;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.mcn-backdrop.mcn--shown {
+    display: block;
+}
+
+.mcn-backdrop.mcn--open {
+    opacity: 1;
+}
+
+/* "Cookie Settings" button that reopens the notice ------------------------------------------- */
+
+.mcn-root .mcn-badge {
+    display: none;
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    margin: 0;
+    padding: 8px 14px;
+    border: 1px solid var(--mcn-border-color, #374151);
+    border-radius: 999px;
+    background: var(--mcn-bg, #111827);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    color: var(--mcn-text, #d1d5db);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    pointer-events: auto;
+    text-transform: none;
+}
+
+.mcn-root .mcn-badge.mcn--shown {
+    display: inline-flex;
+}
+
+.mcn-root .mcn-badge.mcn-badge--bottom-right {
+    right: 16px;
+    left: auto;
+}
+
+/* Small screens: bar and card become a bottom sheet with full-width buttons ------------------ */
+
+@container mcn (max-width: 767px) {
+    .mcn-root .mcn--bar,
+    .mcn-root .mcn--card {
+        inset: auto 0 0;
+        width: 100%;
+        height: auto;
+        max-height: 45%;
+        margin: 0;
+        border-radius: var(--mcn-radius, 12px) var(--mcn-radius, 12px) 0 0;
+    }
+
+    .mcn--anim-slide.mcn--top,
+    .mcn--anim-slide.mcn--top-left,
+    .mcn--anim-slide.mcn--top-right {
+        transform: translateY(24px);
+    }
+
+    .mcn--bar .mcn__inner {
+        display: block;
+        padding: 16px;
+    }
+
+    .mcn--bar .mcn__actions {
+        margin-top: 12px;
+    }
+
+    .mcn--card .mcn__inner,
+    .mcn--modal .mcn__inner {
+        padding: 16px;
+    }
+
+    .mcn__actions .mcn__btn {
+        flex: 1 1 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mcn,
+    .mcn.mcn--open,
+    .mcn-backdrop {
+        transform: none;
+        transition: none;
+    }
+}

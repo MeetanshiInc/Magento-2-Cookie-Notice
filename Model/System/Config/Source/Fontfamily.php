@@ -1,30 +1,28 @@
 <?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
 
 namespace Meetanshi\CookieNotice\Model\System\Config\Source;
 
-use Magento\Framework\Option\ArrayInterface;
+use Magento\Framework\Data\OptionSourceInterface;
 
 /**
- * Source model for font family options.
+ * Source model for the notice font family.
  */
-class Fontfamily implements ArrayInterface
+class Fontfamily implements OptionSourceInterface
 {
     /**
-     * Return array of font family options.
+     * Return the available options.
      *
-     * @return array
+     * @return array<int, array{value: string|int, label: \Magento\Framework\Phrase}>
      */
-    public function toOptionArray()
+    public function toOptionArray(): array
     {
         return [
-            ['value' => 'unset', 'label' => __('Auto')],
-            ['value' => 'Open Sans', 'label' => __('Open Sans')],
-            ['value' => 'Lato', 'label' => __('Lato')],
-            ['value' => 'Old Standard TT', 'label' => __('Old Standard TT')],
-            ['value' => 'Abril Fatface', 'label' => __('Abril Fatface')],
-            ['value' => 'PT Serif', 'label' => __('PT Serif')],
-            ['value' => 'Ubuntu', 'label' => __('Ubuntu')],
-            ['value' => 'Vollkorn', 'label' => __('Vollkorn')],
+            ['value' => 'inherit', 'label' => __('Theme font (default)')],
+            ['value' => 'system', 'label' => __('System font stack')]
         ];
     }
 }

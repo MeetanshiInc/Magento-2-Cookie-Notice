@@ -1,62 +1,56 @@
 <?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
 
 namespace Meetanshi\CookieNotice\Model\System\Config\Source\Box;
 
-use Magento\Framework\Option\ArrayInterface;
+use Magento\Framework\Data\OptionSourceInterface;
 
 /**
- * Source model for box position options.
+ * Source model for the popup (box) position.
  */
-class BoxPosition implements ArrayInterface
+class BoxPosition implements OptionSourceInterface
 {
     /**
-     * Top left position value
-     *
-     * @var string
+     * Top left position value.
      */
     public const TOPLEFT = 'v-top-left';
 
     /**
-     * Top right position value
-     *
-     * @var string
+     * Top right position value.
      */
     public const TOPRIGHT = 'v-top-right';
 
     /**
-     * Bottom left position value
-     *
-     * @var string
+     * Bottom left position value.
      */
     public const BOTTOMLEFT = 'v-bottom-left';
 
     /**
-     * Bottom right position value
-     *
-     * @var string
+     * Bottom right position value.
      */
     public const BOTTOMRIGHT = 'v-bottom-right';
 
     /**
-     * Center position value
-     *
-     * @var string
+     * Center position value.
      */
     public const CENTER = 'v-center';
 
     /**
-     * Return array of box position options.
+     * Return the available options.
      *
-     * @return array
+     * @return array<int, array{value: string|int, label: \Magento\Framework\Phrase}>
      */
-    public function toOptionArray()
+    public function toOptionArray(): array
     {
         return [
             ['value' => self::TOPLEFT, 'label' => __('Top left')],
             ['value' => self::TOPRIGHT, 'label' => __('Top right')],
             ['value' => self::BOTTOMLEFT, 'label' => __('Bottom left')],
             ['value' => self::BOTTOMRIGHT, 'label' => __('Bottom right')],
-            ['value' => self::CENTER, 'label' => __('Center')],
+            ['value' => self::CENTER, 'label' => __('Center')]
         ];
     }
 }

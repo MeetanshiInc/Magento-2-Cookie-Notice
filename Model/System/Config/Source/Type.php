@@ -1,24 +1,29 @@
 <?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
 
 namespace Meetanshi\CookieNotice\Model\System\Config\Source;
 
-use Magento\Framework\Option\ArrayInterface;
+use Magento\Framework\Data\OptionSourceInterface;
 
 /**
- * Source model for cookie notice type options.
+ * Source model for the notice layout.
  */
-class Type implements ArrayInterface
+class Type implements OptionSourceInterface
 {
     /**
-     * Return array of notice type options.
+     * Return the available options.
      *
-     * @return array
+     * @return array<int, array{value: string|int, label: \Magento\Framework\Phrase}>
      */
-    public function toOptionArray()
+    public function toOptionArray(): array
     {
         return [
             ['value' => 'v-bar', 'label' => __('Bar')],
-            ['value' => 'v-box', 'label' => __('Popup')],
+            ['value' => 'v-box', 'label' => __('Floating card')],
+            ['value' => 'v-modal', 'label' => __('Centered modal')]
         ];
     }
 }

@@ -8,241 +8,423 @@
             <label>Cookie Notice</label>
             <tab>meetanshi</tab>
             <resource>Meetanshi_CookieNotice::cookienotice</resource>
-            <group id="general" translate="label" type="text" sortOrder="1000" showInDefault="1" showInWebsite="1" showInStore="1">
-                <label>Configuration</label>
+            <group id="general" translate="label comment" type="text" sortOrder="1000" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <comment><![CDATA[This extension shows a cookie notice. Need cookie categories, script blocking and Google Consent Mode? See <a href="https://meetanshi.com/magento-2-google-consent-mode.html" target="_blank" rel="noopener noreferrer">Meetanshi Google Consent Mode V2</a>.]]></comment>
                 <field id="enabledisable" translate="label" type="select" sortOrder="1010" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Enable / Disable</label>
+                    <label>Enable Cookie Notice</label>
                     <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedEnabledisable</backend_model>
                 </field>
-                <field id="type" translate="label" type="select" sortOrder="1020" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Notice Display Type</label>
+                <field id="type" translate="label comment" type="select" sortOrder="1020" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Layout</label>
+                    <comment><![CDATA[Bar: a strip across the top or bottom of the page. Floating card: a small box in a corner. Centered modal: a dialog in the middle of the page that the visitor must answer.]]></comment>
                     <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Type</source_model>
-                    <depends><field id="enabledisable">1</field></depends>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedType</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
                 </field>
                 <field id="bar_position" translate="label" type="select" sortOrder="1030" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Bar position</label>
-                    <depends>
-                        <field id="type">v-bar</field>
-                        <field id="enabledisable">1</field>
-                    </depends>
+                    <label>Bar Position</label>
                     <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Bar\BarPosition</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedBarPosition</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="type">v-bar</field>
+                    </depends>
                 </field>
                 <field id="box_position" translate="label" type="select" sortOrder="1040" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Box position</label>
+                    <label>Card Position</label>
                     <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Box\BoxPosition</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedBoxPosition</backend_model>
                     <depends>
-                        <field id="enabledisable">1</field>
+                        <field id="cookienotice/general/enabledisable">1</field>
                         <field id="type">v-box</field>
-                     </depends>
+                    </depends>
                 </field>
-				<field id="onscroll" translate="label" type="select" sortOrder="1065" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Accept Cookie OnScroll</label>
-                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <depends><field id="enabledisable">1</field></depends>
-                </field>
-                <field id="behaviour" translate="label" type="select" sortOrder="1050" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>When User closes The Notice</label>
+                <field id="behaviour" translate="label comment" type="select" sortOrder="1050" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>When User Closes the Notice</label>
+                    <comment><![CDATA[How long the notice stays hidden after the visitor clicks Decline or presses Esc.]]></comment>
                     <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Behaviour</source_model>
-                    <depends><field id="enabledisable">1</field></depends>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedBehaviour</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
                 </field>
-                <field id="auto_hide_after" translate="label" type="text" sortOrder="1060" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="auto_hide_after" translate="label comment" type="text" sortOrder="1060" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Autohide Cookie Notice After (in seconds)</label>
-                    <validate>required-entry validate-number</validate>
-                   <comment><![CDATA[In Seconds. Set 0 For No Auto Hide]]></comment>
-                    <depends><field id="enabledisable">1</field></depends>
+                    <comment><![CDATA[Set 0 for no auto hide. The notice closes without saving an answer, so it shows again on the next page unless an answer is saved (for example by "Accept Cookies Automatically" below).]]></comment>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\IntAutoHide</backend_model>
+                    <validate>required-entry validate-mcn-range mcn-range-0-3600</validate>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
                 </field>
-                <field id="auto_accept" translate="label" type="text" sortOrder="1070" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Accept cookies automatically after X seconds</label>
-                    <validate>required-entry validate-number</validate>
-                    <comment><![CDATA[In Seconds. Set 0 For No Auto Accept Coockie]]></comment>
-                    <depends><field id="enabledisable">1</field></depends>
+                <field id="onscroll" translate="label comment" type="select" sortOrder="1065" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Accept Cookie OnScroll</label>
+                    <comment><![CDATA[Scrolling is not valid consent in many regions (for example under the GDPR in the EU and UK). Use this only if your legal advice allows it.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedYesno</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
                 </field>
-                <field id="expire" translate="label" type="text" sortOrder="1080" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>expire Cookie Agreement After (Days) *</label>
-                    <validate>required-entry validate-number</validate>
-                    <comment><![CDATA[Days]]></comment>
-                    <depends><field id="enabledisable">1</field></depends>                
+                <field id="auto_accept" translate="label comment" type="text" sortOrder="1070" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Accept Cookies Automatically After X Seconds</label>
+                    <comment><![CDATA[Set 0 for no auto accept. The answer is saved after this time even if the notice was hidden before by Autohide. Waiting is not valid consent in many regions (for example under the GDPR in the EU and UK). Use this only if your legal advice allows it.]]></comment>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\IntAutoAccept</backend_model>
+                    <validate>required-entry validate-mcn-range mcn-range-0-3600</validate>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="expire" translate="label comment" type="text" sortOrder="1080" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Expire Cookie Agreement After (Days)</label>
+                    <comment><![CDATA[How long an accepted notice stays hidden.]]></comment>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\IntExpire</backend_model>
+                    <validate>required-entry validate-mcn-range mcn-range-1-3650</validate>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="hide_checkout" translate="label comment" type="select" sortOrder="1090" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hide on Checkout Pages</label>
+                    <comment><![CDATA[The notice does not open by itself on the checkout and order success pages. The cart page is not affected.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedYesno</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="hide_policy_page" translate="label comment" type="select" sortOrder="1100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hide on the Privacy Policy Page</label>
+                    <comment><![CDATA[So the notice does not cover the page that visitors open to read about cookies.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedYesno</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="hide_paths" translate="label comment" type="textarea" sortOrder="1110" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hide on These Pages</label>
+                    <comment><![CDATA[One URL path per line, starting with /. Use * as a wildcard, for example /customer/account/* or /contact. At most 50 lines.]]></comment>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\HidePaths</backend_model>
+                    <validate>validate-mcn-paths</validate>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
                 </field>
             </group>
             <group id="content" translate="label" type="text" sortOrder="2000" showInDefault="1" showInWebsite="1" showInStore="1">
-                <label>Content Settings</label>
-                <field id="show" translate="label" type="select" sortOrder="2010" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Content</label>
+                <depends>
+                    <field id="cookienotice/general/enabledisable">1</field>
+                </depends>
+                <field id="show" translate="label comment" type="select" sortOrder="2010" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Notice Type</label>
+                    <comment><![CDATA[Default message uses translated texts for every store language. Custom message uses the texts below.]]></comment>
                     <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Message</source_model>
-                    <depends><field id="cookienotice/general/enabledisable">1</field></depends>
-                </field>
-                <field id="custom_message" translate="label" type="text" sortOrder="2020" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Notice text</label>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedMessage</backend_model>
                     <depends>
-                        <field id="show">custom</field>
                         <field id="cookienotice/general/enabledisable">1</field>
                     </depends>
                 </field>
-                <field id="model_title" translate="label" type="text" sortOrder="2030" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Container Title</label>
+                <field id="model_title" translate="label" type="text" sortOrder="2020" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title</label>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\TextTitle</backend_model>
+                    <validate>validate-length maximum-length-120</validate>
                     <depends>
-                        <field id="show">custom</field>
                         <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="show">custom</field>
                     </depends>
                 </field>
-                <field id="custom_accept" translate="label" type="text" sortOrder="2040" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Accept Button text</label>
+                <field id="custom_message" translate="label comment" type="textarea" sortOrder="2030" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Message</label>
+                    <comment><![CDATA[You can use &lt;strong&gt;, &lt;em&gt;, &lt;br&gt; and &lt;a href="..."&gt;. Other HTML is removed. Write {privacy_policy_link} where the privacy policy link should appear; without it the link is added at the end.]]></comment>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\TextMessage</backend_model>
+                    <validate>validate-length maximum-length-1000</validate>
                     <depends>
-                            <field id="show">custom</field>
-                            <field id="cookienotice/general/enabledisable">1</field> 
+                        <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="show">custom</field>
                     </depends>
                 </field>
-                <field id="custom_close" translate="label" type="text" sortOrder="2050" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Deny Button text</label>
-                    <depends>
-                            <field id="show">custom</field>
-                            <field id="cookienotice/general/enabledisable">1</field>
-                    </depends>
-                </field>
-                <field id="custom_more_info" translate="label" type="text" sortOrder="2060" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Privacy Policy Button text</label>
-                    <depends>
-                            <field id="show">custom</field>
-                            <field id="cookienotice/general/enabledisable">1</field>
-                    </depends>
-                </field>
-                <field id="cms_page" translate="label" type="select" sortOrder="2070" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Privacy Policy Redirect Information Page</label>
-                    <comment><![CDATA[CMS page with information about cookies and how to manage them.]]></comment>
+                <field id="cms_page" translate="label comment" type="select" sortOrder="2040" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Privacy Policy Page</label>
+                    <comment><![CDATA[CMS page with information about cookies and how to manage them. It is linked at the end of the message.]]></comment>
                     <source_model>Magento\Cms\Model\Config\Source\Page</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedCmsPage</backend_model>
                     <depends>
-                            <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="cookienotice/general/enabledisable">1</field>
                     </depends>
                 </field>
-                <field id="newtab" translate="label" type="select" sortOrder="2060" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Open Tab In Window</label>
-                    <depends>
-                            <field id="cookienotice/general/enabledisable">1</field>
-                            <field id="enabledisable">1</field>
-                    </depends>
+                <field id="newtab" translate="label" type="select" sortOrder="2050" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Open Privacy Policy In</label>
                     <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Target</source_model>
-                </field>
-             </group>
-            <group id="popup_style" translate="label" type="text" sortOrder="3000" showInDefault="1" showInWebsite="1" showInStore="1">
-                <label>Container Display Settings</label>
-                 <field id="font_family" translate="label" type="select" sortOrder="3010" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Font Family</label>
-                    <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Fontfamily</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedTarget</backend_model>
                     <depends>
-                            <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="buttons" translate="label" type="text" sortOrder="2500" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Buttons</label>
+                <depends>
+                    <field id="cookienotice/general/enabledisable">1</field>
+                </depends>
+                <field id="visible" translate="label comment" type="select" sortOrder="2505" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Buttons to Show</label>
+                    <comment><![CDATA[With "Accept only" the button text becomes "Got it" (when the default message is used) and Esc no longer closes the modal.]]></comment>
+                    <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\VisibleButtons</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedVisibleButtons</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="accept_text" translate="label" type="text" sortOrder="2510" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Accept Button Text</label>
+                    <config_path>cookienotice/content/custom_accept</config_path>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\TextButton</backend_model>
+                    <validate>validate-length maximum-length-60</validate>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="cookienotice/content/show">custom</field>
+                    </depends>
+                </field>
+                <field id="decline_text" translate="label" type="text" sortOrder="2520" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Decline Button Text</label>
+                    <config_path>cookienotice/content/custom_close</config_path>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\TextButton</backend_model>
+                    <validate>validate-length maximum-length-60</validate>
+                    <depends>
+                        <field id="visible" separator=",">accept_decline,accept_decline_policy</field>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="cookienotice/content/show">custom</field>
+                    </depends>
+                </field>
+                <field id="policy_text" translate="label" type="text" sortOrder="2530" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Privacy Policy Link Text</label>
+                    <config_path>cookienotice/content/custom_more_info</config_path>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\TextButton</backend_model>
+                    <validate>validate-length maximum-length-60</validate>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="cookienotice/content/show">custom</field>
+                    </depends>
+                </field>
+                <field id="button_style" translate="label" type="select" sortOrder="2540" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Button Style</label>
+                    <config_path>cookienotice/popup_style/button_style</config_path>
+                    <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\ButtonStyle</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedButtonStyle</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="accept_bg" translate="label" type="text" sortOrder="2550" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Accept Button Color</label>
+                    <config_path>cookienotice/popup_style/accept_button_background_color</config_path>
+                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Color</backend_model>
+                    <validate>validate-mcn-color</validate>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="accept_color" translate="label" type="text" sortOrder="2560" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Accept Button Text Color</label>
+                    <config_path>cookienotice/popup_style/accept_button_color</config_path>
+                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Color</backend_model>
+                    <validate>validate-mcn-color</validate>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="decline_bg" translate="label" type="text" sortOrder="2570" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Decline Button Color</label>
+                    <config_path>cookienotice/popup_style/close_button_background_color</config_path>
+                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Color</backend_model>
+                    <validate>validate-mcn-color</validate>
+                    <depends>
+                        <field id="visible" separator=",">accept_decline,accept_decline_policy</field>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="decline_color" translate="label" type="text" sortOrder="2580" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Decline Button Text Color</label>
+                    <config_path>cookienotice/popup_style/close_button_color</config_path>
+                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Color</backend_model>
+                    <validate>validate-mcn-color</validate>
+                    <depends>
+                        <field id="visible" separator=",">accept_decline,accept_decline_policy</field>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="link_color" translate="label" type="text" sortOrder="2590" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Privacy Policy Link Color</label>
+                    <config_path>cookienotice/popup_style/privace_policy_color</config_path>
+                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Color</backend_model>
+                    <validate>validate-mcn-color</validate>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="settings_button" translate="label comment" type="select" sortOrder="2595" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Cookie Settings Button</label>
+                    <comment><![CDATA[Lets visitors open the notice again to change their choice. Any link or button in your own content with the class <strong>mcn-open</strong> opens it too, for example &lt;a href="#" class="mcn-open"&gt;Cookie Settings&lt;/a&gt; in a footer CMS block.]]></comment>
+                    <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\SettingsButton</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedSettingsButton</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="settings_position" translate="label" type="select" sortOrder="2596" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Cookie Settings Button Position</label>
+                    <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\SettingsPosition</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedSettingsPosition</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="settings_button">floating</field>
+                    </depends>
+                </field>
+                <field id="settings_text" translate="label" type="text" sortOrder="2597" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Cookie Settings Button Text</label>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\TextButton</backend_model>
+                    <validate>validate-length maximum-length-60</validate>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="settings_button">floating</field>
+                        <field id="cookienotice/content/show">custom</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="popup_style" translate="label" type="text" sortOrder="3000" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Design</label>
+                <depends>
+                    <field id="cookienotice/general/enabledisable">1</field>
+                </depends>
+                <field id="preview" translate="label" type="text" sortOrder="3005" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Preview</label>
+                    <frontend_model>Meetanshi\CookieNotice\Block\Adminhtml\Preview</frontend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="font_family" translate="label comment" type="select" sortOrder="3010" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Font Family</label>
+                    <comment><![CDATA[Fonts are never downloaded from other websites.]]></comment>
+                    <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Fontfamily</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedFontfamily</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
                     </depends>
                 </field>
                 <field id="model_text_align" translate="label" type="select" sortOrder="3020" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Container Text Align</label>
+                    <label>Text Align</label>
                     <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Textalign</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedTextalign</backend_model>
                     <depends>
-                            <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="cookienotice/general/enabledisable">1</field>
                     </depends>
                 </field>
                 <field id="model_title_size" translate="label" type="select" sortOrder="3030" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Container Title Text Size</label>
+                    <label>Title Text Size</label>
                     <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Fontsize</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedFontsize</backend_model>
                     <depends>
-                            <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="cookienotice/general/enabledisable">1</field>
                     </depends>
                 </field>
                 <field id="model_message_size" translate="label" type="select" sortOrder="3040" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Container Message Text Size</label>
+                    <label>Message Text Size</label>
                     <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Fontsize</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedFontsize</backend_model>
                     <depends>
-                            <field id="cookienotice/general/enabledisable">1</field>
-                    </depends>
-                </field>
-                 <field id="model_border" translate="label" type="select" sortOrder="3050" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Container Border</label>
-                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <depends>
-                            <field id="cookienotice/general/enabledisable">1</field>
-                    </depends>
-                </field>
-                <field id="continer_top_border" translate="label" type="select" sortOrder="3060" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Container Top Border</label>
-                    <depends>
-                        <field id="model_border">1</field>
                         <field id="cookienotice/general/enabledisable">1</field>
                     </depends>
-                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="container_bottom_border" translate="label" type="select" sortOrder="3070" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Container Bottom Border</label>
+                <field id="radius" translate="label" type="select" sortOrder="3050" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Corners</label>
+                    <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Radius</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedRadius</backend_model>
                     <depends>
-                        <field id="model_border">1</field>
                         <field id="cookienotice/general/enabledisable">1</field>
                     </depends>
-                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-               <field id="header_bottom_border_color" translate="label" type="text" sortOrder="3085" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Container Bottom Border Color</label>
+                <field id="shadow" translate="label" type="select" sortOrder="3060" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Shadow</label>
+                    <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Shadow</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedShadow</backend_model>
                     <depends>
-                            <field id="model_border">1</field>
-                            <field id="container_bottom_border">1</field>
-                            <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="cookienotice/general/enabledisable">1</field>
                     </depends>
-                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model> 
                 </field>
-                 <field id="footer_top_border_color" translate="label" type="text" sortOrder="3088" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Container Top Border Color</label>
+                <field id="animation" translate="label comment" type="select" sortOrder="3070" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Animation</label>
+                    <comment><![CDATA[Visitors who turned off animations in their device settings never see one.]]></comment>
+                    <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\Animation</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedAnimation</backend_model>
                     <depends>
-                            <field id="model_border">1</field>
-                            <field id="continer_top_border">1</field>
-                            <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="cookienotice/general/enabledisable">1</field>
                     </depends>
-                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model> 
+                </field>
+                <field id="max_width" translate="label" type="select" sortOrder="3080" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Card and Modal Width</label>
+                    <source_model>Meetanshi\CookieNotice\Model\System\Config\Source\MaxWidth</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedMaxWidth</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="cookienotice/general/type" separator=",">v-box,v-modal</field>
+                    </depends>
                 </field>
                 <field id="header_background_color" translate="label" type="text" sortOrder="3090" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Container Background Color</label>
-                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model> 
+                    <label>Background Color</label>
+                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Color</backend_model>
+                    <validate>validate-mcn-color</validate>
                     <depends>
                         <field id="cookienotice/general/enabledisable">1</field>
                     </depends>
                 </field>
                 <field id="header_font_color" translate="label" type="text" sortOrder="3100" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Container Message Font Color</label>
-                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model> 
+                    <label>Text Color</label>
+                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Color</backend_model>
+                    <validate>validate-mcn-color</validate>
                     <depends>
                         <field id="cookienotice/general/enabledisable">1</field>
                     </depends>
                 </field>
-                
-                <field id="accept_button_background_color" translate="label" type="text" sortOrder="3130" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Accept Button Background Color</label>
+                <field id="model_title_color" translate="label" type="text" sortOrder="3110" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title Color</label>
                     <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model>
-                    <depends><field id="cookienotice/general/enabledisable">1</field></depends> 
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Color</backend_model>
+                    <validate>validate-mcn-color</validate>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
                 </field>
-                <field id="close_button_background_color" translate="label" type="text" sortOrder="3140" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Close Button Background Color</label>
-                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model> 
-                    <depends><field id="cookienotice/general/enabledisable">1</field></depends>
+                <field id="model_border" translate="label" type="select" sortOrder="3120" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Border</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedYesno</backend_model>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                    </depends>
                 </field>
-                <field id="policy_button_background_color" translate="label" type="text" sortOrder="3140" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Privacy Policy Background Color</label>
-                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model> 
-                    <depends><field id="cookienotice/general/enabledisable">1</field></depends>
-                </field>
-                <field id="close_button_color" translate="label" type="text" sortOrder="3145" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Close Button Text Color</label>
-                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model> 
-                    <depends><field id="cookienotice/general/enabledisable">1</field></depends>
-                </field>
-                <field id="privace_policy_color" translate="label" type="text" sortOrder="3150" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Privacy Policy Text Color</label>
-                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model> 
-                    <depends><field id="cookienotice/general/enabledisable">1</field></depends>
-                </field>
-                <field id="accept_button_color" translate="label" type="text" sortOrder="3160" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Accept Button Text Color</label>
-                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model> 
-                    <depends><field id="cookienotice/general/enabledisable">1</field></depends>
-                </field>
-                <field id="model_title_color" translate="label" type="text" sortOrder="3170" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Container Title Color</label>
-                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model> 
-                    <depends><field id="cookienotice/general/enabledisable">1</field></depends>
+                <field id="container_border_color" translate="label" type="text" sortOrder="3130" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Border Color</label>
+                    <frontend_model>Meetanshi\CookieNotice\Block\Color</frontend_model>
+                    <backend_model>Meetanshi\CookieNotice\Model\Config\Backend\Color</backend_model>
+                    <validate>validate-mcn-color</validate>
+                    <depends>
+                        <field id="cookienotice/general/enabledisable">1</field>
+                        <field id="model_border">1</field>
+                    </depends>
                 </field>
             </group>
         </section>

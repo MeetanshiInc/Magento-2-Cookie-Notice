@@ -1,0 +1,70 @@
+<?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Meetanshi\CookieNotice\Block\Adminhtml\Preview;
+
+/** @var Preview $block */
+/** @var Escaper $escaper */
+$texts = $block->getDefaultTexts();
+$note = __(
+    'The preview updates while you change the settings. Click "Save Config" to apply them to the store. '
+    . 'With "Theme font" the preview uses the admin font.'
+);
+?>
+<div class="mcn-admin-preview" data-mage-init="<?= $escaper->escapeHtmlAttr($block->getComponentInit()) ?>">
+    <div class="mcn-admin-preview__header">
+        <p class="mcn-admin-preview__title"><?= $escaper->escapeHtml(__('Live Preview')) ?></p>
+        <div class="mcn-admin-preview__devices" role="group"
+             aria-label="<?= $escaper->escapeHtmlAttr(__('Preview size')) ?>">
+            <button type="button" class="mcn-admin-preview__device" data-mcn-device="desktop" aria-pressed="true">
+                <?= $escaper->escapeHtml(__('Desktop')) ?>
+            </button>
+            <button type="button" class="mcn-admin-preview__device" data-mcn-device="mobile" aria-pressed="false">
+                <?= $escaper->escapeHtml(__('Mobile')) ?>
+            </button>
+        </div>
+    </div>
+    <div class="mcn-admin-preview__presets" role="group"
+         aria-label="<?= $escaper->escapeHtmlAttr(__('Design presets')) ?>">
+        <span class="mcn-admin-preview__label"><?= $escaper->escapeHtml(__('Start from a preset:')) ?></span>
+        <?php foreach ($block->getPresetLabels() as $code => $label): ?>
+            <?php $swatchClass = 'mcn-admin-preview__swatch mcn-admin-preview__swatch--' . $code; ?>
+            <button type="button" class="action-default mcn-admin-preview__preset"
+                    data-mcn-preset="<?= $escaper->escapeHtmlAttr($code) ?>">
+                <span class="<?= $escaper->escapeHtmlAttr($swatchClass) ?>" aria-hidden="true"></span>
+                <?= $escaper->escapeHtml($label) ?>
+            </button>
+        <?php endforeach; ?>
+    </div>
+    <div class="mcn-stage" inert>
+        <div class="mcn-root">
+            <div class="mcn-backdrop"></div>
+            <section class="mcn mcn--shown mcn--open mcn--anim-none mcn--bar mcn--bottom mcn--btn-filled">
+                <div class="mcn__inner">
+                    <div class="mcn__text">
+                        <p class="mcn__title" data-mcn-text="title"><?= $escaper->escapeHtml($texts['title']) ?></p>
+                        <p class="mcn__message" data-mcn-message>
+                            <?= $escaper->escapeHtml($texts['message']) ?>
+                        </p>
+                    </div>
+                    <div class="mcn__actions">
+                        <button type="button" class="mcn__btn mcn__btn--accept" data-mcn-text="acceptText">
+                            <?= $escaper->escapeHtml($texts['acceptText']) ?>
+                        </button>
+                        <button type="button" class="mcn__btn mcn__btn--decline" data-mcn-text="declineText">
+                            <?= $escaper->escapeHtml($texts['declineText']) ?>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <ul class="mcn-admin-preview__contrast" data-mcn-contrast aria-live="polite"></ul>
+    <p class="mcn-admin-preview__note">
+        <span><?= $escaper->escapeHtml($note) ?></span>
+    </p>
+</div>

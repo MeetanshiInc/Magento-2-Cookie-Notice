@@ -1,25 +1,29 @@
 <?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
 
 namespace Meetanshi\CookieNotice\Model\System\Config\Source;
 
-use Magento\Framework\Option\ArrayInterface;
+use Magento\Framework\Data\OptionSourceInterface;
 
 /**
- * Source model for font size options.
+ * Source model for the notice font sizes (in pixels).
  */
-class Fontsize implements ArrayInterface
+class Fontsize implements OptionSourceInterface
 {
     /**
-     * Return array of font size options.
+     * Return the available options.
      *
-     * @return array
+     * @return array<int, array{value: string|int, label: \Magento\Framework\Phrase}>
      */
-    public function toOptionArray()
+    public function toOptionArray(): array
     {
         return [
             ['value' => 14, 'label' => __('Small')],
             ['value' => 16, 'label' => __('Medium')],
-            ['value' => 18, 'label' => __('Large')],
+            ['value' => 18, 'label' => __('Large')]
         ];
     }
 }

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ *
+ * Hyvä themes have no RequireJS. Hyvä adds the layout handle "hyva_default" to every page, so this file only
+ * applies there: the notice template then loads notice.js with a plain script tag.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="meetanshi.cookienotice">
+            <arguments>
+                <argument name="plain_init" xsi:type="boolean">true</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

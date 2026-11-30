@@ -1,38 +1,38 @@
 <?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
 
 namespace Meetanshi\CookieNotice\Model\System\Config\Source\Bar;
 
-use Magento\Framework\Option\ArrayInterface;
+use Magento\Framework\Data\OptionSourceInterface;
 
 /**
- * Source model for bar position options.
+ * Source model for the bar position.
  */
-class BarPosition implements ArrayInterface
+class BarPosition implements OptionSourceInterface
 {
     /**
-     * Top position value
-     *
-     * @var string
+     * Top position value.
      */
     public const TOP = 'v-top';
 
     /**
-     * Bottom position value
-     *
-     * @var string
+     * Bottom position value.
      */
     public const BOTTOM = 'v-bottom';
 
     /**
-     * Return array of bar position options.
+     * Return the available options.
      *
-     * @return array
+     * @return array<int, array{value: string|int, label: \Magento\Framework\Phrase}>
      */
-    public function toOptionArray()
+    public function toOptionArray(): array
     {
         return [
             ['value' => self::TOP, 'label' => __('Top')],
-            ['value' => self::BOTTOM, 'label' => __('Bottom')],
+            ['value' => self::BOTTOM, 'label' => __('Bottom')]
         ];
     }
 }

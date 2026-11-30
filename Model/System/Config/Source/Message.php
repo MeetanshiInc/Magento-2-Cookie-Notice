@@ -1,24 +1,28 @@
 <?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
 
 namespace Meetanshi\CookieNotice\Model\System\Config\Source;
 
-use Magento\Framework\Option\ArrayInterface;
+use Magento\Framework\Data\OptionSourceInterface;
 
 /**
- * Source model for message type options.
+ * Source model for the notice message type.
  */
-class Message implements ArrayInterface
+class Message implements OptionSourceInterface
 {
     /**
-     * Return array of message type options.
+     * Return the available options.
      *
-     * @return array
+     * @return array<int, array{value: string|int, label: \Magento\Framework\Phrase}>
      */
-    public function toOptionArray()
+    public function toOptionArray(): array
     {
         return [
             ['value' => 'default', 'label' => __('Default message')],
-            ['value' => 'custom', 'label' => __('Custom message')],
+            ['value' => 'custom', 'label' => __('Custom message')]
         ];
     }
 }

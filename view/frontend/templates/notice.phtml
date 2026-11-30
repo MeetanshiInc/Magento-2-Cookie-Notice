@@ -1,0 +1,84 @@
+<?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
+use Meetanshi\CookieNotice\ViewModel\Notice;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var SecureHtmlRenderer $secureRenderer */
+/** @var Notice $viewModel */
+$viewModel = $block->getData('view_model');
+if (!$viewModel->isEnabled()) {
+    return;
+}
+// Not escaped on purpose, each value is safe:
+// - $modalAttribute is one of two fixed strings chosen here, no user data.
+// - getMessageHtml() returns text that Sanitizer already escaped and reduced to a, strong, em and br.
+// - $initScript is made by SecureHtmlRenderer from JSON encoded with JSON_HEX_TAG, JSON_HEX_AMP,
+//   JSON_HEX_APOS and JSON_HEX_QUOT, so it cannot close the tag or break out of an attribute.
+$modalAttribute = $viewModel->isModal() ? ' aria-modal="true"' : '';
+$initScript = $secureRenderer->renderTag(
+    'script',
+    ['type' => 'text/x-magento-init'],
+    $viewModel->getInitJson(),
+    false
+);
+?>
+<div class="mcn-root">
+    <?php if ($viewModel->isModal()): ?>
+        <div class="mcn-backdrop"></div>
+    <?php endif; ?>
+    <section id="m-cookienotice"
+             class="<?= $escaper->escapeHtmlAttr($viewModel->getContainerClasses()) ?>"
+             role="<?= $escaper->escapeHtmlAttr($viewModel->getRole()) ?>"<?= /* @noEscape */ $modalAttribute ?>
+             aria-labelledby="mcn-title"
+             aria-describedby="mcn-message">
+        <div class="mcn__inner">
+            <div class="mcn__text">
+                <p class="mcn__title" id="mcn-title"><?= $escaper->escapeHtml($viewModel->getTitle()) ?></p>
+                <?php /* The message is sanitized by \Meetanshi\CookieNotice\Model\Message\Sanitizer. */ ?>
+                <p class="mcn__message" id="mcn-message"><?= /* @noEscape */ $viewModel->getMessageHtml() ?></p>
+            </div>
+            <div class="mcn__actions">
+                <button type="button" class="mcn__btn mcn__btn--accept" data-mcn-action="accept">
+                    <?= $escaper->escapeHtml($viewModel->getAcceptLabel()) ?>
+                </button>
+                <?php if ($viewModel->isDeclineEnabled()): ?>
+                    <button type="button" class="mcn__btn mcn__btn--decline" data-mcn-action="decline">
+                        <?= $escaper->escapeHtml($viewModel->getDeclineLabel()) ?>
+                    </button>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
+    <?php if ($viewModel->hasFloatingSettingsButton()): ?>
+        <button type="button" id="mcn-badge"
+                class="<?= $escaper->escapeHtmlAttr($viewModel->getSettingsButtonClasses()) ?>"
+                data-mcn-action="reopen">
+            <?= $escaper->escapeHtml($viewModel->getBadgeLabel()) ?>
+        </button>
+    <?php endif; ?>
+</div>
+<?php if ($block->getData('plain_init')): ?>
+    <?php // Without RequireJS (Hyvä): settings as a JSON data block (not run as a script) and a normal script file. ?>
+    <?= /* @noEscape */ $secureRenderer->renderTag(
+        'script',
+        ['type' => 'application/json', 'id' => 'mcn-config'],
+        $viewModel->getSettingsJson(),
+        false
+    ) ?>
+    <?= /* @noEscape */ $secureRenderer->renderTag(
+        'script',
+        ['src' => $block->getViewFileUrl('Meetanshi_CookieNotice::js/notice.js'), 'defer' => 'defer'],
+        null,
+        false
+    ) ?>
+<?php else: ?>
+    <?= /* @noEscape */ $initScript ?>
+<?php endif; ?>

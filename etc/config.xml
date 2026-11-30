@@ -5,43 +5,58 @@
             <general>
                 <enabledisable>1</enabledisable>
                 <type>v-bar</type>
-                <bar_position>v-top</bar_position>
+                <bar_position>v-bottom</bar_position>
                 <box_position>v-bottom-right</box_position>
                 <behaviour>365</behaviour>
                 <auto_hide_after>0</auto_hide_after>
                 <auto_accept>0</auto_accept>
-                <expire>1</expire>
-				<onscroll>0</onscroll>
+                <expire>365</expire>
+                <onscroll>0</onscroll>
+                <hide_checkout>0</hide_checkout>
+                <hide_policy_page>1</hide_policy_page>
+                <hide_paths></hide_paths>
             </general>
             <content>
                 <show>default</show>
-                <custom_message>This websites use cookies.</custom_message>
-                <model_title>Cookie Notice</model_title>
+                <custom_message>We use cookies to give you the best experience on our website.</custom_message>
+                <model_title>Cookies and Privacy</model_title>
                 <custom_accept>Accept</custom_accept>
-                <custom_close>Close</custom_close>
-                <custom_more_info>More information</custom_more_info>
+                <custom_close>Decline</custom_close>
+                <custom_more_info>Privacy Policy</custom_more_info>
                 <cms_page>privacy-policy-cookie-restriction-mode</cms_page>
+                <newtab>_self</newtab>
             </content>
-             <popup_style>
-                <font_family>Vollkorn</font_family>
+            <buttons>
+                <visible>accept_decline_policy</visible>
+                <settings_button>floating</settings_button>
+                <settings_position>bottom-left</settings_position>
+                <settings_text>Cookie Settings</settings_text>
+            </buttons>
+            <popup_style>
+                <font_family>inherit</font_family>
                 <model_text_align>left</model_text_align>
-                <model_title_size>small</model_title_size>
-                <model_message_size>small</model_message_size>
-                <model_border>1</model_border>
-                <continer_top_border>1</continer_top_border>
-                <container_bottom_border>1</container_bottom_border>
-                <container_border_color>#ff00ff</container_border_color>
-                <header_background_color>#14050f</header_background_color>
-                <header_font_color>#FFFFFF</header_font_color>
-                <header_bottom_border_color>#ff952b</header_bottom_border_color>
-                <footer_top_border_color>#ffff00</footer_top_border_color>
-                <accept_button_background_color>#FFCA30</accept_button_background_color>
-                <close_button_background_color>#FFCA30</close_button_background_color>
-                <policy_button_background_color>#0A89DA</policy_button_background_color>
-                <close_button_color>#000000</close_button_color>
-                <privace_policy_color>#FFFFFF</privace_policy_color>
-                <accept_button_color>#000000</accept_button_color>
-                <model_title_color>#FFFFFF</model_title_color>
+                <model_title_size>16</model_title_size>
+                <model_message_size>14</model_message_size>
+                <radius>rounded</radius>
+                <shadow>strong</shadow>
+                <button_style>filled</button_style>
+                <animation>slide</animation>
+                <max_width>480</max_width>
+                <model_border>0</model_border>
+                <container_border_color>#374151</container_border_color>
+                <header_background_color>#111827</header_background_color>
+                <header_font_color>#d1d5db</header_font_color>
+                <model_title_color>#ffffff</model_title_color>
+                <accept_button_background_color>#ffffff</accept_button_background_color>
+                <accept_button_color>#111827</accept_button_color>
+                <close_button_background_color>#374151</close_button_background_color>
+                <close_button_color>#ffffff</close_button_color>
+                <privace_policy_color>#93c5fd</privace_policy_color>
+                <continer_top_border>0</continer_top_border>
+                <container_bottom_border>0</container_bottom_border>
+                <header_bottom_border_color>#374151</header_bottom_border_color>
+                <footer_top_border_color>#374151</footer_top_border_color>
+                <policy_button_background_color>#111827</policy_button_background_color>
             </popup_style>
         </cookienotice>
     </default>

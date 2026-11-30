@@ -1,25 +1,29 @@
 <?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
 
 namespace Meetanshi\CookieNotice\Model\System\Config\Source;
 
-use Magento\Framework\Option\ArrayInterface;
+use Magento\Framework\Data\OptionSourceInterface;
 
 /**
- * Source model for cookie notice behaviour options.
+ * Source model for what happens when a visitor closes the notice.
  */
-class Behaviour implements ArrayInterface
+class Behaviour implements OptionSourceInterface
 {
     /**
-     * Return array of behaviour options.
+     * Return the available options.
      *
-     * @return array
+     * @return array<int, array{value: string|int, label: \Magento\Framework\Phrase}>
      */
-    public function toOptionArray()
+    public function toOptionArray(): array
     {
         return [
-            ['value' => 365, 'label' => 'Never show again'],
-            ['value' => 1, 'label' => 'Hide for the rest of the day'],
-            ['value' => 0, 'label' => 'Hide for the rest of the session'],
+            ['value' => 365, 'label' => __('Never show again')],
+            ['value' => 1, 'label' => __('Hide for the rest of the day')],
+            ['value' => 0, 'label' => __('Hide for the rest of the session')]
         ];
     }
 }

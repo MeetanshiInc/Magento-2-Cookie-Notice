@@ -1,25 +1,29 @@
 <?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
 
 namespace Meetanshi\CookieNotice\Model\System\Config\Source;
 
-use Magento\Framework\Option\ArrayInterface;
+use Magento\Framework\Data\OptionSourceInterface;
 
 /**
- * Source model for text alignment options.
+ * Source model for the notice text alignment.
  */
-class Textalign implements ArrayInterface
+class Textalign implements OptionSourceInterface
 {
     /**
-     * Return array of text alignment options.
+     * Return the available options.
      *
-     * @return array
+     * @return array<int, array{value: string|int, label: \Magento\Framework\Phrase}>
      */
-    public function toOptionArray()
+    public function toOptionArray(): array
     {
         return [
             ['value' => 'left', 'label' => __('Left')],
             ['value' => 'center', 'label' => __('Center')],
-            ['value' => 'right', 'label' => __('Right')],
+            ['value' => 'right', 'label' => __('Right')]
         ];
     }
 }

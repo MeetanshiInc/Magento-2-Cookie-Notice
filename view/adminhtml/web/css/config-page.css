@@ -1,0 +1,207 @@
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ *
+ * Cookie Notice configuration page: color fields and the live preview panel.
+ */
+.mcn-color-field {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 8px;
+}
+
+.mcn-color-field label.mage-error,
+.mcn-color-field div.mage-error {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.mcn-color-field .mcn-color-picker {
+    width: 44px;
+    height: 32px;
+    padding: 2px;
+    border: 1px solid #adadad;
+    background: #fff;
+    cursor: pointer;
+}
+
+.mcn-color-field input[type="text"] {
+    min-width: 0;
+    font-family: monospace;
+}
+
+/* Live preview panel (top of the Design settings) ------------------------------------------ */
+
+.mcn-preview-cell {
+    padding: 8px 0 28px;
+}
+
+.mcn-admin-preview {
+    padding: 16px 20px 18px;
+    border: 1px solid #d6d6d6;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.mcn-admin-preview__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.mcn-admin-preview__title {
+    margin: 0;
+    color: #303030;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.mcn-admin-preview__presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.mcn-admin-preview__label {
+    margin-right: 4px;
+    color: #514943;
+    font-weight: 600;
+}
+
+.mcn-admin-preview__presets .mcn-admin-preview__preset {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    font-size: 1.3rem;
+}
+
+.mcn-admin-preview__swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 50%;
+}
+
+.mcn-admin-preview__swatch--light {
+    background: linear-gradient(135deg, #fff 50%, #111827 50%);
+}
+
+.mcn-admin-preview__swatch--dark {
+    background: linear-gradient(135deg, #111827 50%, #fff 50%);
+}
+
+.mcn-admin-preview__swatch--minimal {
+    background: #fff;
+    box-shadow: inset 0 0 0 2px #111827;
+}
+
+.mcn-admin-preview__swatch--brand {
+    background: var(--mcn-brand-accent, #7c3aed);
+}
+
+.mcn-admin-preview__devices {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid #adadad;
+    border-radius: 4px;
+}
+
+.mcn-admin-preview__devices .mcn-admin-preview__device {
+    margin: 0;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    color: #514943;
+    font-size: 1.3rem;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.mcn-admin-preview__devices .mcn-admin-preview__device + .mcn-admin-preview__device {
+    border-left: 1px solid #adadad;
+}
+
+.mcn-admin-preview__devices .mcn-admin-preview__device[aria-pressed="true"] {
+    background: #514943;
+    color: #fff;
+}
+
+.mcn-stage {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid #e3e3e3;
+    border-radius: 4px;
+    background:
+        linear-gradient(#e5e7eb, #e5e7eb) 24px 20px / calc(100% - 48px) 36px no-repeat,
+        repeating-linear-gradient(#f8f8f8 0, #f8f8f8 22px, #ebebeb 22px, #ebebeb 32px) 24px 76px / 60% 200px no-repeat,
+        #f8f8f8;
+    transition: width 0.2s ease;
+}
+
+.mcn-stage.mcn-stage--mobile {
+    width: 375px;
+    max-width: 100%;
+    height: 600px;
+    border-radius: 24px;
+}
+
+.mcn-stage .mcn-root {
+    position: absolute;
+    z-index: 1;
+}
+
+.mcn-admin-preview__contrast {
+    margin: 12px 0 6px;
+    padding: 8px 12px 8px 36px;
+    border-radius: 4px;
+    list-style: none;
+    position: relative;
+}
+
+.mcn-admin-preview__contrast::before {
+    position: absolute;
+    top: 7px;
+    left: 12px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.mcn-admin-preview__contrast--ok {
+    background: #e5efe5;
+    color: #185b00;
+}
+
+.mcn-admin-preview__contrast--ok::before {
+    content: "\2713";
+}
+
+.mcn-admin-preview__contrast--low {
+    background: #fffbbb;
+    color: #6a4d00;
+}
+
+.mcn-admin-preview__contrast--low::before {
+    content: "!";
+}
+
+.mcn-admin-preview__contrast li {
+    margin: 0;
+}
+
+.mcn-admin-preview__note {
+    margin: 0;
+    color: #6f6f6f;
+    font-size: 1.2rem;
+}

@@ -1,0 +1,188 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedEnabledisable" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Magento\Config\Model\Config\Source\Enabledisable</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedYesno" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Magento\Config\Model\Config\Source\Yesno</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedType" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\Type</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedBarPosition" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\Bar\BarPosition</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedBoxPosition" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\Box\BoxPosition</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedBehaviour" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\Behaviour</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedMessage" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\Message</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedTarget" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\Target</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedFontfamily" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\Fontfamily</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedTextalign" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\Textalign</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedFontsize" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\Fontsize</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedCmsPage" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Magento\Cms\Model\Config\Source\Page</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\IntAutoHide" type="Meetanshi\CookieNotice\Model\Config\Backend\IntRange">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="min" xsi:type="number">0</item>
+                <item name="max" xsi:type="number">3600</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\IntAutoAccept" type="Meetanshi\CookieNotice\Model\Config\Backend\IntRange">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="min" xsi:type="number">0</item>
+                <item name="max" xsi:type="number">3600</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\IntExpire" type="Meetanshi\CookieNotice\Model\Config\Backend\IntRange">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="min" xsi:type="number">1</item>
+                <item name="max" xsi:type="number">3650</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\TextTitle" type="Meetanshi\CookieNotice\Model\Config\Backend\TextLength">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="max" xsi:type="number">120</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\TextMessage" type="Meetanshi\CookieNotice\Model\Config\Backend\TextLength">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="max" xsi:type="number">1000</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\TextButton" type="Meetanshi\CookieNotice\Model\Config\Backend\TextLength">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="max" xsi:type="number">60</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedRadius" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\Radius</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedShadow" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\Shadow</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedButtonStyle" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\ButtonStyle</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedAnimation" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\Animation</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedMaxWidth" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\MaxWidth</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedVisibleButtons" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\VisibleButtons</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedSettingsButton" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\SettingsButton</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Meetanshi\CookieNotice\Model\Config\Backend\Virtual\AllowedSettingsPosition" type="Meetanshi\CookieNotice\Model\Config\Backend\AllowedValues">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="source" xsi:type="object">Meetanshi\CookieNotice\Model\System\Config\Source\SettingsPosition</item>
+            </argument>
+        </arguments>
+    </virtualType>
+</config>

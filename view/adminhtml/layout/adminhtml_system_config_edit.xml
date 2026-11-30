@@ -2,5 +2,18 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <head>
         <css src="Meetanshi_CookieNotice::css/meetanshi.css"/>
+        <css src="Meetanshi_CookieNotice::css/notice.css"/>
+        <css src="Meetanshi_CookieNotice::css/config-page.css"/>
     </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Backend\Block\Template"
+                   name="meetanshi.cookienotice.validation"
+                   template="Meetanshi_CookieNotice::validation.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Meetanshi\CookieNotice\ViewModel\Adminhtml\ConfigPage</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
 </page>

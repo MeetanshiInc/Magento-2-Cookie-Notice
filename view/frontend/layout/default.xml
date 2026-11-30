@@ -1,17 +1,17 @@
 <?xml version="1.0"?>
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
-	 <head>
-          <css src="Meetanshi_CookieNotice::css/cookienotice.css" />
+    <head>
+        <css src="Meetanshi_CookieNotice::css/notice.css"/>
     </head>
     <body>
-        <referenceContainer name="head.additional">
-            <block class="Meetanshi\CookieNotice\Block\CookieNotice" name="meetanshi_font" template="Meetanshi_CookieNotice::font.phtml"/>
-        </referenceContainer>
-        <referenceContainer name="after.body.start">
-            <block class="Meetanshi\CookieNotice\Block\CookieNotice" name="meetanshi_cookienotice_top" before="-" template="Meetanshi_CookieNotice::widget.phtml"/>
-        </referenceContainer>
         <referenceContainer name="before.body.end">
-           <block class="Meetanshi\CookieNotice\Block\CookieNotice" name="meetanshi_cookienotice_bottom" after="-" template="Meetanshi_CookieNotice::widget.phtml" />
+            <block class="Magento\Framework\View\Element\Template"
+                   name="meetanshi.cookienotice"
+                   template="Meetanshi_CookieNotice::notice.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Meetanshi\CookieNotice\ViewModel\Notice</argument>
+                </arguments>
+            </block>
         </referenceContainer>
     </body>
 </page>

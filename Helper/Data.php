@@ -1,734 +1,576 @@
 <?php
+/**
+ * Copyright © Meetanshi. All rights reserved.
+ */
+declare(strict_types=1);
 
 namespace Meetanshi\CookieNotice\Helper;
 
 use Magento\Framework\App\Helper\AbstractHelper;
-use Magento\Store\Model\ScopeInterface;
+use Magento\Framework\App\Helper\Context;
+use Meetanshi\CookieNotice\Model\Config;
 
 /**
- * Cookie Notice helper for retrieving module configuration values.
+ * Backward compatibility wrapper that returns the raw configuration values.
  *
- * @SuppressWarnings(PHPMD.TooManyPublicMethods)
+ * @deprecated 1.0.9 The values are not validated or typed.
+ * @see \Meetanshi\CookieNotice\Model\Config
+ * @SuppressWarnings("PHPMD.TooManyPublicMethods")
  */
 class Data extends AbstractHelper
 {
     /**
-     * Configuration path for enable/disable setting
-     *
-     * @var string
+     * Configuration path: enable disable.
      */
-    public const ENABLE_DISABLE = 'cookienotice/general/enabledisable';
+    public const ENABLE_DISABLE = Config::ENABLE_DISABLE;
 
     /**
-     * Configuration path for notice type
-     *
-     * @var string
+     * Configuration path: type.
      */
-    public const TYPE = 'cookienotice/general/type';
+    public const TYPE = Config::TYPE;
 
     /**
-     * Configuration path for bar position
-     *
-     * @var string
+     * Configuration path: bar position.
      */
-    public const BAR_POSITION = 'cookienotice/general/bar_position';
+    public const BAR_POSITION = Config::BAR_POSITION;
 
     /**
-     * Configuration path for box position
-     *
-     * @var string
+     * Configuration path: box position.
      */
-    public const BOX_POSITION = 'cookienotice/general/box_position';
+    public const BOX_POSITION = Config::BOX_POSITION;
 
     /**
-     * Configuration path for behaviour
-     *
-     * @var string
+     * Configuration path: behaviour.
      */
-    public const BEHAVIOUR = 'cookienotice/general/behaviour';
+    public const BEHAVIOUR = Config::BEHAVIOUR;
 
     /**
-     * Configuration path for auto hide delay
-     *
-     * @var string
+     * Configuration path: auto hide after.
      */
-    public const AUTO_HIDE_AFTER = 'cookienotice/general/auto_hide_after';
+    public const AUTO_HIDE_AFTER = Config::AUTO_HIDE_AFTER;
 
     /**
-     * Configuration path for auto accept
-     *
-     * @var string
+     * Configuration path: auto accept.
      */
-    public const AUTO_ACCEPT = 'cookienotice/general/auto_accept';
+    public const AUTO_ACCEPT = Config::AUTO_ACCEPT;
 
     /**
-     * Configuration path for cookie expiration
-     *
-     * @var string
+     * Configuration path: expire.
      */
-    public const EXPIRE = 'cookienotice/general/expire';
+    public const EXPIRE = Config::EXPIRE;
 
     /**
-     * Configuration path for show setting
-     *
-     * @var string
+     * Configuration path: show.
      */
-    public const SHOW = 'cookienotice/content/show';
+    public const SHOW = Config::SHOW;
 
     /**
-     * Configuration path for custom message
-     *
-     * @var string
+     * Configuration path: custom message.
      */
-    public const CUSTOM_MESSAGE = 'cookienotice/content/custom_message';
+    public const CUSTOM_MESSAGE = Config::CUSTOM_MESSAGE;
 
     /**
-     * Configuration path for model title
-     *
-     * @var string
+     * Configuration path: model title.
      */
-    public const MODEL_TITLE = 'cookienotice/content/model_title';
+    public const MODEL_TITLE = Config::MODEL_TITLE;
 
     /**
-     * Configuration path for custom accept text
-     *
-     * @var string
+     * Configuration path: custom accept.
      */
-    public const CUSTOM_ACCEPT = 'cookienotice/content/custom_accept';
+    public const CUSTOM_ACCEPT = Config::CUSTOM_ACCEPT;
 
     /**
-     * Configuration path for custom close text
-     *
-     * @var string
+     * Configuration path: custom close.
      */
-    public const CUSTOM_CLOSE = 'cookienotice/content/custom_close';
+    public const CUSTOM_CLOSE = Config::CUSTOM_CLOSE;
 
     /**
-     * Configuration path for custom more info text
-     *
-     * @var string
+     * Configuration path: custom more info.
      */
-    public const CUSTOM_MORE_INFO = 'cookienotice/content/custom_more_info';
+    public const CUSTOM_MORE_INFO = Config::CUSTOM_MORE_INFO;
 
     /**
-     * Configuration path for new tab setting
-     *
-     * @var string
+     * Configuration path: newtab.
      */
-    public const NEWTAB = 'cookienotice/content/newtab';
+    public const NEWTAB = Config::NEWTAB;
 
     /**
-     * Configuration path for CMS page
-     *
-     * @var string
+     * Configuration path: cms page.
      */
-    public const CMS_PAGE = 'cookienotice/content/cms_page';
+    public const CMS_PAGE = Config::CMS_PAGE;
 
     /**
-     * Configuration path for on scroll setting
-     *
-     * @var string
+     * Configuration path: onscroll.
      */
-    public const ONSCROLL = 'cookienotice/general/onscroll';
+    public const ONSCROLL = Config::ONSCROLL;
 
     /**
-     * Configuration path for font family
-     *
-     * @var string
+     * Configuration path: font family.
      */
-    public const FONT_FAMILY = 'cookienotice/popup_style/font_family';
+    public const FONT_FAMILY = Config::FONT_FAMILY;
 
     /**
-     * Configuration path for text alignment
-     *
-     * @var string
+     * Configuration path: model text align.
      */
-    public const MODEL_TEXT_ALIGN = 'cookienotice/popup_style/model_text_align';
+    public const MODEL_TEXT_ALIGN = Config::MODEL_TEXT_ALIGN;
 
     /**
-     * Configuration path for title font size
-     *
-     * @var string
+     * Configuration path: model title size.
      */
-    public const MODEL_TITLE_SIZE = 'cookienotice/popup_style/model_title_size';
+    public const MODEL_TITLE_SIZE = Config::MODEL_TITLE_SIZE;
 
     /**
-     * Configuration path for model border
-     *
-     * @var string
+     * Configuration path: model border.
      */
-    public const MODEL_BORDER = 'cookienotice/popup_style/model_border';
+    public const MODEL_BORDER = Config::MODEL_BORDER;
 
     /**
-     * Configuration path for footer top border
-     *
-     * @var string
+     * Configuration path: footer top border.
      */
-    public const FOOTER_TOP_BORDER = 'cookienotice/popup_style/continer_top_border';
+    public const FOOTER_TOP_BORDER = Config::FOOTER_TOP_BORDER;
 
     /**
-     * Configuration path for header bottom border
-     *
-     * @var string
+     * Configuration path: header bottom border.
      */
-    public const HEADER_BOTTOM_BORDER = 'cookienotice/popup_style/container_bottom_border';
+    public const HEADER_BOTTOM_BORDER = Config::HEADER_BOTTOM_BORDER;
 
     /**
-     * Configuration path for model border color
-     *
-     * @var string
+     * Configuration path: model border color.
      */
-    public const MODEL_BORDER_COLOR = 'cookienotice/popup_style/container_border_color';
+    public const MODEL_BORDER_COLOR = Config::MODEL_BORDER_COLOR;
 
     /**
-     * Configuration path for model message font size
-     *
-     * @var string
+     * Configuration path: model message size.
      */
-    public const MODEL_MESSAGE_SIZE = 'cookienotice/popup_style/model_message_size';
+    public const MODEL_MESSAGE_SIZE = Config::MODEL_MESSAGE_SIZE;
 
     /**
-     * Configuration path for header background color
-     *
-     * @var string
+     * Configuration path: header background color.
      */
-    public const HEADER_BACKGROUND_COLOR = 'cookienotice/popup_style/header_background_color';
+    public const HEADER_BACKGROUND_COLOR = Config::HEADER_BACKGROUND_COLOR;
 
     /**
-     * Configuration path for header font color
-     *
-     * @var string
+     * Configuration path: header font color.
      */
-    public const HEADER_FONT_COLOR = 'cookienotice/popup_style/header_font_color';
+    public const HEADER_FONT_COLOR = Config::HEADER_FONT_COLOR;
 
     /**
-     * Configuration path for header bottom border color
-     *
-     * @var string
+     * Configuration path: header bottom border color.
      */
-    public const HEADER_BOTTOM_BORDER_COLOR = 'cookienotice/popup_style/header_bottom_border_color';
+    public const HEADER_BOTTOM_BORDER_COLOR = Config::HEADER_BOTTOM_BORDER_COLOR;
 
     /**
-     * Configuration path for footer top border color
-     *
-     * @var string
+     * Configuration path: footer top border color.
      */
-    public const FOOTER_TOP_BORDER_COLOR = 'cookienotice/popup_style/footer_top_border_color';
+    public const FOOTER_TOP_BORDER_COLOR = Config::FOOTER_TOP_BORDER_COLOR;
 
     /**
-     * Configuration path for accept button background color
-     *
-     * @var string
+     * Configuration path: accept button background color.
      */
-    public const ACCEPT_BUTTON_BACKGROUND_COLOR = 'cookienotice/popup_style/accept_button_background_color';
+    public const ACCEPT_BUTTON_BACKGROUND_COLOR = Config::ACCEPT_BUTTON_BACKGROUND_COLOR;
 
     /**
-     * Configuration path for close button background color
-     *
-     * @var string
+     * Configuration path: close button background color.
      */
-    public const CLOSE_BUTTON_BACKGROUND_COLOR = 'cookienotice/popup_style/close_button_background_color';
+    public const CLOSE_BUTTON_BACKGROUND_COLOR = Config::CLOSE_BUTTON_BACKGROUND_COLOR;
 
     /**
-     * Configuration path for policy button background color
-     *
-     * @var string
+     * Configuration path: policy background color.
      */
-    public const POLICY_BACKGROUND_COLOR = 'cookienotice/popup_style/policy_button_background_color';
+    public const POLICY_BACKGROUND_COLOR = Config::POLICY_BACKGROUND_COLOR;
 
     /**
-     * Configuration path for close button text color
-     *
-     * @var string
+     * Configuration path: close button color.
      */
-    public const CLOSE_BUTTON_COLOR = 'cookienotice/popup_style/close_button_color';
+    public const CLOSE_BUTTON_COLOR = Config::CLOSE_BUTTON_COLOR;
 
     /**
-     * Configuration path for privacy policy link color
-     *
-     * @var string
+     * Configuration path: privacy policy color.
      */
-    public const PRIVACY_POLICY_COLOR = 'cookienotice/popup_style/privace_policy_color';
+    public const PRIVACY_POLICY_COLOR = Config::PRIVACY_POLICY_COLOR;
 
     /**
-     * Configuration path for accept button text color
-     *
-     * @var string
+     * Configuration path: accept button color.
      */
-    public const ACCEPT_BUTTON_COLOR = 'cookienotice/popup_style/accept_button_color';
+    public const ACCEPT_BUTTON_COLOR = Config::ACCEPT_BUTTON_COLOR;
 
     /**
-     * Configuration path for model title color
-     *
-     * @var string
+     * Configuration path: model title color.
      */
-    public const MODEL_TITLE_COLOR = 'cookienotice/popup_style/model_title_color';
+    public const MODEL_TITLE_COLOR = Config::MODEL_TITLE_COLOR;
 
     /**
-     * Check if cookie notice is enabled.
+     * @var Config
+     */
+    private $config;
+
+    /**
+     * @param Context $context
+     * @param Config $config
+     */
+    public function __construct(Context $context, Config $config)
+    {
+        parent::__construct($context);
+        $this->config = $config;
+    }
+
+    /**
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function enableDisable()
     {
-        return $this->scopeConfig->getValue(
-            self::ENABLE_DISABLE,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::ENABLE_DISABLE);
     }
 
     /**
-     * Get cookie notice type (bar or box).
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function getType()
     {
-        return $this->scopeConfig->getValue(
-            self::TYPE,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::TYPE);
     }
 
     /**
-     * Get bar position setting.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function getBarPosition()
     {
-        return $this->scopeConfig->getValue(
-            self::BAR_POSITION,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::BAR_POSITION);
     }
 
     /**
-     * Get box position setting.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function getBoxPosition()
     {
-        return $this->scopeConfig->getValue(
-            self::BOX_POSITION,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::BOX_POSITION);
     }
 
     /**
-     * Get behaviour setting.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function getBehaviour()
     {
-        return $this->scopeConfig->getValue(
-            self::BEHAVIOUR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::BEHAVIOUR);
     }
 
     /**
-     * Get auto hide delay value.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function getAutohide()
     {
-        return $this->scopeConfig->getValue(
-            self::AUTO_HIDE_AFTER,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::AUTO_HIDE_AFTER);
     }
 
     /**
-     * Get auto accept delay value.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function getAutoAccept()
     {
-        return $this->scopeConfig->getValue(
-            self::AUTO_ACCEPT,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::AUTO_ACCEPT);
     }
 
     /**
-     * Get cookie expiration value.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function getAutoExpire()
     {
-        return $this->scopeConfig->getValue(
-            self::EXPIRE,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::EXPIRE);
     }
 
     /**
-     * Get show setting (default or custom).
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function getShow()
     {
-        return $this->scopeConfig->getValue(
-            self::SHOW,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::SHOW);
     }
 
     /**
-     * Get custom message text.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function getCustomMessage()
     {
-        return $this->scopeConfig->getValue(
-            self::CUSTOM_MESSAGE,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::CUSTOM_MESSAGE);
     }
 
     /**
-     * Get model title text.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function modelTitle()
     {
-        return $this->scopeConfig->getValue(
-            self::MODEL_TITLE,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::MODEL_TITLE);
     }
 
     /**
-     * Get custom accept button text.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function getCustomAccept()
     {
-        return $this->scopeConfig->getValue(
-            self::CUSTOM_ACCEPT,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::CUSTOM_ACCEPT);
     }
 
     /**
-     * Get custom decline button text.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function getCustomDecline()
     {
-        return $this->scopeConfig->getValue(
-            self::CUSTOM_CLOSE,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::CUSTOM_CLOSE);
     }
 
     /**
-     * Get new tab target setting.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function newTab()
     {
-        return $this->scopeConfig->getValue(
-            self::NEWTAB,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::NEWTAB);
     }
 
     /**
-     * Get on scroll setting.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function onscroll()
     {
-        return $this->scopeConfig->getValue(
-            self::ONSCROLL,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::ONSCROLL);
     }
 
     /**
-     * Get custom more info link text.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function getCustomMoreInfo()
     {
-        return $this->scopeConfig->getValue(
-            self::CUSTOM_MORE_INFO,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::CUSTOM_MORE_INFO);
     }
 
     /**
-     * Get CMS page identifier.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function cmsPage()
     {
-        return $this->scopeConfig->getValue(
-            self::CMS_PAGE,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::CMS_PAGE);
     }
 
     /**
-     * Get header text font family.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function headerTextFontFamily()
     {
-        return $this->scopeConfig->getValue(
-            self::FONT_FAMILY,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::FONT_FAMILY);
     }
 
     /**
-     * Get model text alignment.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function modelTextAlign()
     {
-        return $this->scopeConfig->getValue(
-            self::MODEL_TEXT_ALIGN,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::MODEL_TEXT_ALIGN);
     }
 
     /**
-     * Get model title font size.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function modelTitleFontSize()
     {
-        return $this->scopeConfig->getValue(
-            self::MODEL_TITLE_SIZE,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::MODEL_TITLE_SIZE);
     }
 
     /**
-     * Get model border setting.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function modelBorder()
     {
-        return $this->scopeConfig->getValue(
-            self::MODEL_BORDER,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::MODEL_BORDER);
     }
 
     /**
-     * Get container top border setting.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function containerTopBorder()
     {
-        return $this->scopeConfig->getValue(
-            self::FOOTER_TOP_BORDER,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::FOOTER_TOP_BORDER);
     }
 
     /**
-     * Get header bottom border setting.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function headerBottomBorder()
     {
-        return $this->scopeConfig->getValue(
-            self::HEADER_BOTTOM_BORDER,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::HEADER_BOTTOM_BORDER);
     }
 
     /**
-     * Get model border color.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function modelBorderColor()
     {
-        return $this->scopeConfig->getValue(
-            self::MODEL_BORDER_COLOR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::MODEL_BORDER_COLOR);
     }
 
     /**
-     * Get model message font size.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function modelMessageSize()
     {
-        return $this->scopeConfig->getValue(
-            self::MODEL_MESSAGE_SIZE,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::MODEL_MESSAGE_SIZE);
     }
 
     /**
-     * Get header background color.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function headerBackgroundColor()
     {
-        return $this->scopeConfig->getValue(
-            self::HEADER_BACKGROUND_COLOR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::HEADER_BACKGROUND_COLOR);
     }
 
     /**
-     * Get header font color.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function headerFontColor()
     {
-        return $this->scopeConfig->getValue(
-            self::HEADER_FONT_COLOR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::HEADER_FONT_COLOR);
     }
 
     /**
-     * Get header bottom border color.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function headerBottomBorderColor()
     {
-        return $this->scopeConfig->getValue(
-            self::HEADER_BOTTOM_BORDER_COLOR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::HEADER_BOTTOM_BORDER_COLOR);
     }
 
     /**
-     * Get container top border color.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function containerTopBorderColor()
     {
-        return $this->scopeConfig->getValue(
-            self::FOOTER_TOP_BORDER_COLOR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::FOOTER_TOP_BORDER_COLOR);
     }
 
     /**
-     * Get accept button background color.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function acceptButtonBackgroundColor()
     {
-        return $this->scopeConfig->getValue(
-            self::ACCEPT_BUTTON_BACKGROUND_COLOR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::ACCEPT_BUTTON_BACKGROUND_COLOR);
     }
 
     /**
-     * Get close button background color.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function closeButtonBackgroundColor()
     {
-        return $this->scopeConfig->getValue(
-            self::CLOSE_BUTTON_BACKGROUND_COLOR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::CLOSE_BUTTON_BACKGROUND_COLOR);
     }
 
     /**
-     * Get policy button background color.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function policyBackgroundColor()
     {
-        return $this->scopeConfig->getValue(
-            self::POLICY_BACKGROUND_COLOR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::POLICY_BACKGROUND_COLOR);
     }
 
     /**
-     * Get close button text color.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function closeButtonColor()
     {
-        return $this->scopeConfig->getValue(
-            self::CLOSE_BUTTON_COLOR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::CLOSE_BUTTON_COLOR);
     }
 
     /**
-     * Get privacy policy link color.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function privacyPolicyColor()
     {
-        return $this->scopeConfig->getValue(
-            self::PRIVACY_POLICY_COLOR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::PRIVACY_POLICY_COLOR);
     }
 
     /**
-     * Get accept button text color.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function acceptButtonColor()
     {
-        return $this->scopeConfig->getValue(
-            self::ACCEPT_BUTTON_COLOR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::ACCEPT_BUTTON_COLOR);
     }
 
     /**
-     * Get model title color.
+     * Get the raw value of the setting.
      *
      * @return mixed
      */
     public function modelTitleColor()
     {
-        return $this->scopeConfig->getValue(
-            self::MODEL_TITLE_COLOR,
-            ScopeInterface::SCOPE_STORE
-        );
+        return $this->config->getRawValue(Config::MODEL_TITLE_COLOR);
     }
 }
